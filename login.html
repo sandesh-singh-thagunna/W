@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login • TOUR AND TRAVELS</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (sessionStorage.getItem('auth') === 'true') {
+        window.location.href = 'index.html';
+      }
+    });
+  </script>
+</head>
+<body class="gradient-bg">
+  <header class="site-header center">
+    <div class="brand">
+      <img src="fithess.jpg.jpg" width="100" class="logo-img">
+      <h1>TOUR AND TRAVELS</h1>
+    </div>
+  </header>
+
+  <main class="auth-shell">
+    <div class="card glass fade-in">
+      <div class="tab-row" role="tablist" aria-label="Auth Tabs">
+        <button class="tab active" data-tab="login" aria-selected="true">Login</button>
+        <button class="tab" data-tab="signup" aria-selected="false">Sign Up</button>
+      </div>
+
+      <!-- Login -->
+      <form id="loginForm" class="form-space tab-panel" data-tabpanel="login" autocomplete="on" novalidate>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" required minlength="6" />
+        </div>
+        <button class="btn primary full">Login</button>
+        <p class="muted center small">Forgot password? <a href="#" id="fakeReset">Use Sign Up to create again</a></p>
+        <p id="loginMsg" class="msg"></p>
+      </form>
+
+      <!-- Sign Up -->
+      <form id="signupForm" class="form-space tab-panel hidden" data-tabpanel="signup" autocomplete="on" novalidate>
+        <div class="field two">
+          <div>
+            <label>First name</label>
+            <input type="text" id="suFirst" placeholder="name" required />
+          </div>
+          <div>
+            <label>Last name</label>
+            <input type="text" id="suLast" placeholder="last_name" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="suEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label>Password <span class="muted">(min 6 chars)</span></label>
+          <input type="password" id="suPassword" placeholder="Create a password" required minlength="6" />
+        </div>
+        <button class="btn success full">Create Account</button>
+        <p id="signupMsg" class="msg"></p>
+      </form>
+    </div>
+
+    <footer class="center muted small">© <span id="year"></span> 
+
+  <script>
+    // Tabs
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.tab-panel');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected','false'); });
+      panels.forEach(p => p.classList.add('hidden'));
+      t.classList.add('active'); t.setAttribute('aria-selected','true');
+      document.querySelector(`[data-tabpanel="${t.dataset.tab}"]`).classList.remove('hidden');
+    }));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Signup handler with '@' validation
+    document.getElementById('signupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const first = suFirst.value.trim();
+      const last = suLast.value.trim();
+      const email = suEmail.value.trim();
+      const password = suPassword.value;
+
+      const msgEl = document.getElementById('signupMsg');
+
+      // Validate fields
+      if(!first || !last || !email || !password || password.length < 6){
+        msgEl.textContent = 'Please fill all fields (password ≥ 6 chars).';
+        msgEl.className = 'msg error';
+        return;
+      }
+
+      // Validate email contains '@'
+      if(!email.includes('@')){
+        msgEl.textContent = 'Invalid email. Must include "@" symbol.';
+        msgEl.className = 'msg error';
+        return;
+      }
+
+      // Check if user exists
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+      if(users.some(u => u.email.toLowerCase() === email.toLowerCase())){
+        msgEl.textContent = 'That email is already registered. Please log in.';
+        msgEl.className = 'msg error';
+        return;
+      }
+
+      // Add user
+      users.push({ first, last, email, password });
+      localStorage.setItem('users', JSON.stringify(users));
+
+      msgEl.textContent = 'Account created! You can log in now.';
+      msgEl.className = 'msg ok';
+
+      // Switch to login tab
+      tabs[0].click();
+      loginEmail.value = email;
+      loginPassword.value = '';
+    });
+
+    // Login handler
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === password);
+
+      const msgEl = document.getElementById('loginMsg');
+
+      if(user){
+        sessionStorage.setItem('auth', 'true');
+        sessionStorage.setItem('currentUser', email);
+        msgEl.textContent = 'Login successful!';
+        msgEl.className = 'msg ok';
+        window.location.href = 'index.html';
+      } else {
+        msgEl.textContent = 'Invalid email or password';
+        msgEl.className = 'msg error';
+      }
+    });
+  </script>
+</body>
+</html>

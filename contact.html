@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Travel Nepal | Contact</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><div class="logo">NP</div><span>Travel Nepal</span></a>
+      <button id="burger" class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav id="menu" class="menu">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="culture.html">Culture</a>
+        <a href="gallery.html">Gallery</a>
+        <a class="active" href="contact.html">Contact</a>
+        <button id="themeToggle" class="btn tiny" type="button">🌓</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="reveal">Plan Your Trip</h1>
+      <p class="lead reveal">Tell us when you’re traveling and what you want to experience.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact">
+      <div>
+        <div id="form-success" class="success">✅ Thank you! Your request was received. (Demo)</div>
+        <form id="contact-form" novalidate>
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="e.g., Rosa Gole" /><div class="error"></div>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" /><div class="error"></div>
+
+          <label for="phone">Phone (optional)</label>
+          <input id="phone" name="phone" type="tel" placeholder="+977 98XXXXXXX" /><div class="error"></div>
+
+          <label for="date">Travel Date</label>
+          <input id="date" name="date" type="date" /><div class="error"></div>
+
+          <label for="travelers">No. of Travelers</label>
+          <select id="travelers" name="travelers">
+            <option value="">Select</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select><div class="error"></div>
+
+          <label for="message">What would you like to see?</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us about your ideal Nepal trip..."></textarea><div class="error"></div>
+
+          <div class="form-actions">
+            <button class="btn" type="submit">Send Request</button>
+            <a class="btn ghost" href="index.html">Back Home</a>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <div class="feature-panel reveal">
+          <h3>Find Us</h3>
+          <p>Kathmandu, Nepal — Mon–Fri</p>
+          <div class="map">
+            <iframe src="https://www.google.com/maps?q=Kathmandu,Nepal&output=embed" loading="lazy" title="Map of Kathmandu Nepal"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="copy">© Travel Nepal</div></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
